@@ -119,12 +119,74 @@ const faqs = [
   { q: 'Do you offer ongoing maintenance?',  a: 'Absolutely. I offer monthly retainer packages covering hosting, updates, and feature additions.' },
 ];
 
-// AUTOMATED ASSET GLOBBING FOR SHUTTER FOLDER
-const shutterGlob = import.meta.glob('./assets/shutter/*.{jpg,JPG,png,PNG,jpeg,JPEG}', { eager: true, import: 'default' });
-const galleryItems = ref(Object.entries(shutterGlob).map(([_, url], index) => ({
+// STATIC GALLERY — served from public/gallery/ (NOT bundled).
+// Images were compressed from ~744 MB raw DSLR files → ~21 MB web-ready JPEGs
+// using scripts/optimize-images.mjs (sharp, max 1920px, JPEG q82).
+// To re-run compression: npm run optimize:images
+const GALLERY_URLS = [
+  '/gallery/_MG_7663.jpg',
+  '/gallery/_MG_7678.jpg',
+  '/gallery/_MG_7685.jpg',
+  '/gallery/_MG_7686.jpg',
+  '/gallery/_MG_7694.jpg',
+  '/gallery/DSC_0006-2.jpg',
+  '/gallery/DSC_0011.jpg',
+  '/gallery/DSC_0012.jpg',
+  '/gallery/DSC_0013.jpg',
+  '/gallery/DSC_0025.jpg',
+  '/gallery/DSC_0034.jpg',
+  '/gallery/DSC_0037.jpg',
+  '/gallery/DSC_0039.jpg',
+  '/gallery/DSC_0040.jpg',
+  '/gallery/DSC_0041.jpg',
+  '/gallery/DSC_0048.jpg',
+  '/gallery/DSC_0051.jpg',
+  '/gallery/DSC_0053.jpg',
+  '/gallery/DSC_0055.jpg',
+  '/gallery/DSC_0056.jpg',
+  '/gallery/DSC_0063.jpg',
+  '/gallery/DSC_0064.jpg',
+  '/gallery/DSC_0067.jpg',
+  '/gallery/DSC_0069.jpg',
+  '/gallery/DSC_0070.jpg',
+  '/gallery/DSC_0071.jpg',
+  '/gallery/DSC_0073.jpg',
+  '/gallery/DSC_0074.jpg',
+  '/gallery/DSC_0076.jpg',
+  '/gallery/DSC_0094.jpg',
+  '/gallery/DSC_0096.jpg',
+  '/gallery/DSC_0111.jpg',
+  '/gallery/DSC_0112.jpg',
+  '/gallery/DSC_0116.jpg',
+  '/gallery/DSC_0117.jpg',
+  '/gallery/DSC_0123.jpg',
+  '/gallery/DSC_0134.jpg',
+  '/gallery/DSC_0140.jpg',
+  '/gallery/DSC_0147.jpg',
+  '/gallery/DSC_0154.jpg',
+  '/gallery/DSC_0165.jpg',
+  '/gallery/DSC_0166.jpg',
+  '/gallery/DSC_0306.jpg',
+  '/gallery/DSC_0309.jpg',
+  '/gallery/DSC_0314.jpg',
+  '/gallery/DSC_0320.jpg',
+  '/gallery/IMG_0105.jpg',
+  '/gallery/IMG_0106.jpg',
+  '/gallery/IMG_0109.jpg',
+  '/gallery/IMG_0122.jpg',
+  '/gallery/IMG_0126.jpg',
+  '/gallery/IMG_0129.jpg',
+  '/gallery/IMG_0135.jpg',
+  '/gallery/IMG_0136.jpg',
+  '/gallery/IMG_0177.jpg',
+  '/gallery/IMG_0178.jpg',
+  '/gallery/IMG_0179.jpg',
+];
+
+const galleryItems = ref(GALLERY_URLS.map((url, index) => ({
   id: index,
-  img: url as string,
-  isLoaded: false // State for loading skeleton
+  img: url,
+  isLoaded: false, // State for loading skeleton
 })));
 
 // PAGINATION LOGIC (DEPRECATED)
@@ -2067,7 +2129,7 @@ Further repository telemetry and architectural schemas can be viewed directly on
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+/* Font loaded globally via index.html — no @import needed here */
 
 :root {
   --font-wide: 'Plus Jakarta Sans', sans-serif;
