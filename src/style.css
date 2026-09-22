@@ -1,11 +1,21 @@
 :root {
-  --bg: #ffffff;
-  --text-main: #000000;
+  --bg: #080808;
+  --bg-secondary: #0d0d0d;
+  --text-main: #ffffff;
   --text-muted: #888888;
-  --text-light: #f1f1f1;
+  --text-light: #161616;
+  --accent-neon: #39FF14;
   
-  --font-wide: 'Syncopate', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-wide: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-cursive: 'Plus Jakarta Sans', sans-serif;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -17,10 +27,16 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 * {
   box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-neon);
+  outline-offset: 3px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -31,6 +47,7 @@ h1, h2, h3, h4, h5, h6 {
 a {
   text-decoration: none;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ul {
@@ -45,4 +62,10 @@ button {
   cursor: pointer;
   padding: 0;
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hardware accelerated fluid performance */
+.hero, .about-section, .poster-section, .work-section, .testimonials-section, .faq-section, .contact-section {
+  contain: paint;
 }

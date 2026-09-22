@@ -1,0 +1,28 @@
+{
+  "name": "Nderu Gathoni — Full-Stack Architect & Visual Designer",
+  "short_name": "Nderu Gathoni",
+  "description": "Full-Stack Software Architect & Visual Designer based in Nairobi, Kenya. Specializing in high-performance SaaS engineering, distributed systems, and architectural minimalism.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

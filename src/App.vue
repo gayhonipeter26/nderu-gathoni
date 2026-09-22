@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 
 // HIGH-FIDELITY ARCHIVAL PORTRAITS FOR VOICES (TRANSACTIONAL TRUST)
 const t1 = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&h=400&auto=format&fit=crop"; // Sarah (CEO)
@@ -16,8 +16,24 @@ const isBookingOpen = ref(false);
 
 const toggleGallery = () => {
   isGalleryOpen.value = !isGalleryOpen.value;
-  document.body.style.overflow = isGalleryOpen.value ? 'hidden' : 'auto';
 };
+
+const isAnyModalOpen = computed(() =>
+  isBookingOpen.value ||
+  isDevBookingOpen.value ||
+  isWorkWithMeOpen.value ||
+  isDocViewerOpen.value ||
+  isLightboxOpen.value ||
+  isGalleryOpen.value ||
+  isSoftwarePortalOpen.value ||
+  isNavOpen.value
+);
+
+watch(isAnyModalOpen, (open) => {
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+});
 
 const openBooking = () => { isBookingOpen.value = true; };
 const closeBooking = () => { isBookingOpen.value = false; };
@@ -253,13 +269,13 @@ const toggleProjectDetails = (id: number) => {
 };
 
 const softwareProjects = [
-  { id: 1, status: 'ARCHIVE', year: '2025', title: 'SCHOOL ENQUIRY SYSTEM', cat: 'SCHOOL PROJECT', desc: 'A school project architecture for academic institutions, designed to automate and streamline enquiry management.', tech: 'LARAVEL // VUE // MYSQL', imgs: ['/src/assets/shutter/DSC_0025.jpg', '/src/assets/shutter/DSC_0012.jpg', '/src/assets/shutter/DSC_0034.jpg'], link: 'https://github.com/gayhonipeter26' },
-  { id: 2, status: 'ARCHIVE', year: '2024', title: 'RETAIL POS', cat: 'SCHOOL PROJECT', desc: 'A comprehensive point of sale school project implementing offline concurrency and robust local data processing.', tech: 'TYPESCRIPT // ELECTRON // SQLITE', imgs: ['/src/assets/shutter/DSC_0034.jpg', '/src/assets/shutter/DSC_0011.jpg', '/src/assets/shutter/DSC_0013.jpg'], link: 'https://github.com/gayhonipeter26' },
-  { id: 3, status: 'ARCHIVE', year: '2024', title: 'GAMING TIMER', cat: 'UTILITY / SIDE PROJECT', desc: 'A precision-engineered free side project to track competitive gaming intervals.', tech: 'NATIVE JS // CSS3 // HTML5', imgs: ['/src/assets/shutter/DSC_0094.jpg', '/src/assets/expertise.jpg', '/src/assets/shutter/DSC_0011.jpg'], link: 'https://github.com/gayhonipeter26' },
-  { id: 4, status: 'LIVE', year: '2024', title: 'FAIRMAT SUPERMARKET', cat: 'E-COMMERCE', desc: 'A digital storefront and inventory management interface designed for Fairmat Supermarket.', tech: 'VUE 3 // LARAVEL // TAILWIND', imgs: ['/src/assets/Screenshot 2026-03-23 034328.png', '/src/assets/shutter/DSC_0012.jpg', '/src/assets/shutter/DSC_0034.jpg'], link: 'https://fairmat-supamaerket.vercel.app/' },
-  { id: 5, status: 'LIVE', year: '2024', title: 'AFFI STEAKS & PLATTERS', cat: 'HOSPITALITY / UI', desc: 'Modern web presence and seamless ordering interface for a premium steakhouse.', tech: 'HTML5 // CSS3 // NATIVE JS', imgs: ['/src/assets/Screenshot 2026-03-14 142348.png', '/src/assets/shutter/DSC_0013.jpg', '/src/assets/expertise.jpg'], link: 'https://github.com/gayhonipeter26/Affi-steaks-platters' },
-  { id: 6, status: 'LIVE', year: '2024', title: 'MATERIAL BITCH LUXURY', cat: 'LUXURY E-COMMERCE', desc: 'An elegant, high-end e-commerce frontend architecture for luxury fashion and accessories.', tech: 'VUE 3 // SHOPIFY API // CSS', imgs: ['/src/assets/Screenshot 2026-03-23 034418.png', '/src/assets/shutter/DSC_0011.jpg', '/src/assets/shutter/DSC_0094.jpg'], link: 'https://material-bitch.vercel.app/' },
-  { id: 7, status: 'LIVE', year: '2024', title: 'JOB KIMANI PORTFOLIO', cat: 'CREATIVE PORTFOLIO', desc: 'A sleek, minimalist digital portfolio environment designed for a creative professional.', tech: 'VUE 3 // ANIMATIONS // CSS', imgs: ['/src/assets/Screenshot 2026-03-23 034626.png', '/src/assets/shutter/DSC_0025.jpg', '/src/assets/shutter/DSC_0011.jpg'], link: 'https://jobkimani.com' }
+  { id: 1, status: 'ARCHIVE', year: '2025', title: 'SCHOOL ENQUIRY SYSTEM', cat: 'SCHOOL PROJECT', desc: 'A school project architecture for academic institutions, designed to automate and streamline enquiry management.', tech: 'LARAVEL // VUE // MYSQL', imgs: ['/gallery/DSC_0025.jpg', '/gallery/DSC_0012.jpg', '/gallery/DSC_0034.jpg'], link: 'https://github.com/gathoninderu26' },
+  { id: 2, status: 'ARCHIVE', year: '2024', title: 'RETAIL POS', cat: 'SCHOOL PROJECT', desc: 'A comprehensive point of sale school project implementing offline concurrency and robust local data processing.', tech: 'TYPESCRIPT // ELECTRON // SQLITE', imgs: ['/gallery/DSC_0034.jpg', '/gallery/DSC_0011.jpg', '/gallery/DSC_0013.jpg'], link: 'https://github.com/gathoninderu26' },
+  { id: 3, status: 'ARCHIVE', year: '2024', title: 'GAMING TIMER', cat: 'UTILITY / SIDE PROJECT', desc: 'A precision-engineered free side project to track competitive gaming intervals.', tech: 'NATIVE JS // CSS3 // HTML5', imgs: ['/gallery/DSC_0094.jpg', '/projects/expertise.jpg', '/gallery/DSC_0011.jpg'], link: 'https://github.com/gathoninderu26' },
+  { id: 4, status: 'LIVE', year: '2024', title: 'FAIRMAT SUPERMARKET', cat: 'E-COMMERCE', desc: 'A digital storefront and inventory management interface designed for Fairmat Supermarket.', tech: 'VUE 3 // LARAVEL // TAILWIND', imgs: ['/projects/fairmat.png', '/gallery/DSC_0012.jpg', '/gallery/DSC_0034.jpg'], link: 'https://fairmat-supamaerket.vercel.app/' },
+  { id: 5, status: 'LIVE', year: '2024', title: 'AFFI STEAKS & PLATTERS', cat: 'HOSPITALITY / UI', desc: 'Modern web presence and seamless ordering interface for a premium steakhouse.', tech: 'HTML5 // CSS3 // NATIVE JS', imgs: ['/projects/affi-steaks.png', '/gallery/DSC_0013.jpg', '/projects/expertise.jpg'], link: 'https://github.com/gathoninderu26/Affi-steaks-platters' },
+  { id: 6, status: 'LIVE', year: '2024', title: 'MATERIAL BITCH LUXURY', cat: 'LUXURY E-COMMERCE', desc: 'An elegant, high-end e-commerce frontend architecture for luxury fashion and accessories.', tech: 'VUE 3 // SHOPIFY API // CSS', imgs: ['/projects/material-bitch.png', '/gallery/DSC_0011.jpg', '/gallery/DSC_0094.jpg'], link: 'https://material-bitch.vercel.app/' },
+  { id: 7, status: 'LIVE', year: '2024', title: 'JOB KIMANI PORTFOLIO', cat: 'CREATIVE PORTFOLIO', desc: 'A sleek, minimalist digital portfolio environment designed for a creative professional.', tech: 'VUE 3 // ANIMATIONS // CSS', imgs: ['/projects/job-kimani.png', '/gallery/DSC_0025.jpg', '/gallery/DSC_0011.jpg'], link: 'https://jobkimani.com' }
 ];
 
 const testimonialsTable = [
@@ -448,6 +464,21 @@ onMounted(() => {
   window.addEventListener('scroll', handleScroll);
   window.addEventListener('mousemove', handleMouseMove);
   
+  // Escape key global listener for fast dismissal
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      if (isLightboxOpen.value) { closePhoto(); return; }
+      if (isBookingOpen.value) { closeBooking(); return; }
+      if (isDevBookingOpen.value) { closeDevBooking(); return; }
+      if (isWorkWithMeOpen.value) { closeWorkWithMe(); return; }
+      if (isDocViewerOpen.value) { closeDoc(); return; }
+      if (isNavOpen.value) { isNavOpen.value = false; return; }
+      if (isSoftwarePortalOpen.value) { isSoftwarePortalOpen.value = false; return; }
+      if (isGalleryOpen.value) { isGalleryOpen.value = false; return; }
+    }
+  };
+  window.addEventListener('keydown', handleKeyDown);
+
   // Start expertise carousel
   expertiseTimer = window.setInterval(rotateExpertise, 4000);
 
@@ -456,6 +487,7 @@ onMounted(() => {
     if (expertiseTimer) clearInterval(expertiseTimer);
     window.removeEventListener('scroll', handleScroll);
     window.removeEventListener('mousemove', handleMouseMove);
+    window.removeEventListener('keydown', handleKeyDown);
   });
 });
 </script>
@@ -487,7 +519,7 @@ onMounted(() => {
           </div>
 
           <!-- Mobile Nav Toggle (Surgical Cross) -->
-          <div class="mobile-nav-toggle" @click="isNavOpen = !isNavOpen" :class="{ open: isNavOpen }">
+          <div class="mobile-nav-toggle" role="button" tabindex="0" :aria-expanded="isNavOpen" aria-label="Toggle navigation menu" @keydown.enter="isNavOpen = !isNavOpen" @click="isNavOpen = !isNavOpen" :class="{ open: isNavOpen }">
             <span class="nav-cross-v"></span>
             <span class="nav-cross-h"></span>
           </div>
@@ -510,7 +542,7 @@ onMounted(() => {
                 </div>
 
                 <!-- Archival Close Button -->
-                <div class="sheet-close-btn" @click="isNavOpen = false">
+                <div class="sheet-close-btn" role="button" tabindex="0" aria-label="Close navigation sheet" @keydown.enter="isNavOpen = false" @click="isNavOpen = false">
                   <span class="close-label">CLOSE</span>
                 </div>
               </div>
@@ -640,7 +672,7 @@ onMounted(() => {
             <!-- MAIN CARD (BIO + NESTED STATS) -->
             <div class="about-card about-card-bio">
               <div class="p-badge" style="margin-bottom: 25px;">ABOUT NDERU</div>
-              <h1 class="about-heading" style="margin: 0; padding: 0; font-size: inherit;">THE <i>MASTER</i> BRAND //</h1>
+              <h2 class="about-heading" style="margin: 0; padding: 0; font-size: inherit;">THE <i>MASTER</i> BRAND //</h2>
               <p class="p-desc">
                 Architecting digital experiences at the nexus of high-performance code and architectural minimalism. <br><br>
                 My journey has scaled from the vibrant creative hubs of Nairobi to a global digital nomadism, where I bridge the gap between complex software systems and visceral brand storytelling. <br><br>
@@ -1032,7 +1064,7 @@ onMounted(() => {
                     <svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                     <span>KIKUYU TOWN // NAIROBI, KENYA</span>
                   </div>
-                  <h1 class="savage-main-brand">SHUTTER BEBZ<br><span class="white-t">PHOTOGRAPHY.</span></h1>
+                  <h2 class="savage-main-brand">SHUTTER BEBZ<br><span class="white-t">PHOTOGRAPHY.</span></h2>
                   <div class="s-b-metrics-row">
                     <div class="metric-item">
                       <span class="m-val">EST. 2021</span>
@@ -1075,7 +1107,7 @@ onMounted(() => {
                 </div>
                 <div class="s-t-hub-btn">SHUTTER HUB</div>
                 <div class="s-t-socials">
-                   <a v-for="social in shutterSocials" :key="social.platform" :href="social.url" target="_blank" class="s-mini-social" v-html="social.svg"></a>
+                   <a v-for="social in shutterSocials" :key="social.platform" :href="social.url" target="_blank" rel="noopener noreferrer" :aria-label="'Follow Shutter Bebz on ' + social.platform" class="s-mini-social" v-html="social.svg"></a>
                 </div>
               </div>
 
@@ -1463,7 +1495,7 @@ onMounted(() => {
                     <svg class="loc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                     <span>GLOBAL DIGITAL // NAIROBI, KENYA</span>
                   </div>
-                  <h1 class="savage-main-brand">NDERU ENGINEERING<br><span class="white-t" style="color: rgba(57,255,20,0.4);">ARCHIVES.</span></h1>
+                  <h2 class="savage-main-brand">NDERU ENGINEERING<br><span class="white-t" style="color: rgba(57,255,20,0.4);">ARCHIVES.</span></h2>
                   <div class="s-b-metrics-row" style="background: rgba(57,255,20,0.05); border-color: rgba(57,255,20,0.1);">
                     <div class="metric-item">
                       <span class="m-val" style="color: #39FF14;">08</span>
@@ -1507,7 +1539,7 @@ onMounted(() => {
                 <div class="s-t-hub-btn" style="border-color: #39FF14; color: #39FF14;">TECH HUB</div>
                 <div class="s-t-socials">
                   <a href="#" class="s-mini-social" style="color: #39FF14; font-family: monospace; font-size: 13px; font-weight: 900;">&lt;/&gt;</a>
-                  <a href="https://github.com/gayhonipeter26" target="_blank" rel="noopener noreferrer" class="s-mini-social" style="color: #39FF14; display: flex; align-items: center;" title="GitHub — Nderu Gathoni" aria-label="GitHub profile">
+                  <a href="https://github.com/gathoninderu26" target="_blank" rel="noopener noreferrer" class="s-mini-social" style="color: #39FF14; display: flex; align-items: center;" title="GitHub — Nderu Gathoni" aria-label="GitHub profile">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                   </a>
                   <a href="https://www.linkedin.com/in/nderu-gathoni-67226b241/" target="_blank" rel="noopener noreferrer" class="s-mini-social" style="color: #39FF14; display: flex; align-items: center;" title="LinkedIn — Nderu Gathoni" aria-label="LinkedIn profile">
@@ -1825,7 +1857,7 @@ onMounted(() => {
                             </div>
                             <div class="split-text">
                               <span class="split-label">VIEW PROJECTS</span>
-                              <a href="https://github.com/gayhonipeter26" target="_blank" class="split-val" style="color: #fff; text-decoration: none;">GITHUB // NDERUGATHONI</a>
+                              <a href="https://github.com/gathoninderu26" target="_blank" rel="noopener noreferrer" class="split-val" style="color: #fff; text-decoration: none;" aria-label="Visit Nderu Gathoni on GitHub">GITHUB // NDERUGATHONI</a>
                             </div>
                           </div>
                           <div class="split-item" style="margin-top: 20px;">
@@ -1834,7 +1866,7 @@ onMounted(() => {
                             </div>
                             <div class="split-text">
                               <span class="split-label">LET'S CONNECT</span>
-                              <a href="https://www.linkedin.com/in/nderu-gathoni-67226b241/" target="_blank" class="split-val" style="color: #fff; text-decoration: none;">LINKEDIN // NDERU GATHONI</a>
+                              <a href="https://www.linkedin.com/in/nderu-gathoni-67226b241/" target="_blank" rel="noopener noreferrer" class="split-val" style="color: #fff; text-decoration: none;" aria-label="Visit Nderu Gathoni on LinkedIn">LINKEDIN // NDERU GATHONI</a>
                             </div>
                           </div>
                         </div>
@@ -2050,20 +2082,20 @@ Further repository telemetry and architectural schemas can be viewed directly on
         <div class="footer-line"></div>
         <img src="./assets/logo.png" class="brand-logo-footer" alt="NG Signature" />
         
-        <!-- Social Interaction Row: Transferred from Navbar -->
+        <!-- Social Interaction Row -->
         <div class="footer-socials">
-          <a href="#" class="footer-social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.406.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.25 3.772-5.495 0-2.25 3.772-2.25 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.279 1.14c-.038.154-.128.184-.286.111-1.063-.497-1.725-2.055-1.725-3.321 0-2.703 1.964-5.184 5.669-5.184 2.978 0 5.289 2.122 5.289 4.957 0 2.962-1.866 5.345-4.459 5.345-1.006 0-1.954-.523-2.28-1.142l-.62 2.368c-.225.861-.836 1.936-1.246 2.593 1.025.316 2.1.488 3.204.488 6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          <a href="https://github.com/gathoninderu26" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Nderu Gathoni on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           </a>
-          <a href="#" class="footer-social-icon">
+          <a href="https://twitter.com/NDERUGATHONI" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Nderu Gathoni on X Twitter">
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
           </a>
-          <a href="#" class="footer-social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+          <a href="https://www.linkedin.com/in/nderu-gathoni-67226b241/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Nderu Gathoni on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </a>
         </div>
         
-        <div class="p-contact-style mt-4">© 2024 NDERU GATHONI. <br>ALL RIGHTS RESERVED.</div>
+        <div class="p-contact-style mt-4">© 2026 NDERU GATHONI. <br>ALL RIGHTS RESERVED.</div>
       </div>
 
       <div class="footer-block footer-right">
@@ -2098,15 +2130,15 @@ Further repository telemetry and architectural schemas can be viewed directly on
              @touchend="handleTouchEnd">
           
           <!-- FLOATING CLOSE ACTION -->
-          <button class="close-gallery doc-close" @click="closeDoc">✕</button>
+          <button class="close-gallery doc-close" @click="closeDoc" aria-label="Close document viewer" title="Close document viewer">✕</button>
 
           <!-- PANORAMIC CERT NAVIGATION -->
           <template v-if="activeDocType === 'CERTIFICATIONS'">
-            <button class="cert-nav-edge prev" @click="prevCert">
+            <button class="cert-nav-edge prev" @click="prevCert" aria-label="Previous certification" title="View previous certification">
                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
             </button>
             <div class="cert-static-badge">{{ currentCertIndex + 1 }} / {{ certList.length }}</div>
-            <button class="cert-nav-edge next" @click="nextCert">
+            <button class="cert-nav-edge next" @click="nextCert" aria-label="Next certification" title="View next certification">
                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
             </button>
           </template>
@@ -6190,11 +6222,12 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(4, 4, 4, 0.85);
+    background: rgba(4, 4, 4, 0.88);
     backdrop-filter: blur(25px);
-    padding: 12px 5px;
+    -webkit-backdrop-filter: blur(25px);
+    padding: 10px 5px max(14px, env(safe-area-inset-bottom)) !important;
     justify-content: space-around;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(255,255,255,0.08);
     z-index: 10001;
     gap: 0;
   }
@@ -6412,9 +6445,10 @@ body {
   .site-footer .p-contact-email { font-size: 18px !important; color: #fff !important; }
   .site-footer .brand-logo-footer { max-width: 75px; margin-bottom: 10px; }
   .site-footer .p-contact-style { font-size: 10px !important; opacity: 0.5; }
+}
 
-  /* UNIVERSAL MOBILE RESPONSIVENESS OVERRIDES */
-  @media (max-width: 1200px) {
+/* UNIVERSAL MOBILE RESPONSIVENESS OVERRIDES */
+@media (max-width: 1200px) {
     /* HIDE INTERFERING DECORATIVE BLOCKS */
     .testi-vertical-side-label, 
     .pvl, .pvr, .p-vertical-label,
@@ -6662,5 +6696,4 @@ body {
     transform: translateY(40px) scale(0.95);
     opacity: 0;
   }
-}
 </style>

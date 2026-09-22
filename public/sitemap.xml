@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nderugathoni.tech/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <!-- Featured Portfolio Work Images -->
+    <image:image>
+      <image:loc>https://nderugathoni.tech/og-image.jpg</image:loc>
+      <image:title>Nderu Gathoni — Full-Stack Architect &amp; Visual Designer</image:title>
+      <image:caption>Nderu Gathoni Portfolio Master Archive</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nderugathoni.tech/gallery/DSC_0011.jpg</image:loc>
+      <image:title>Shutter Bebz Photography — High Fashion &amp; Editorial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nderugathoni.tech/gallery/DSC_0025.jpg</image:loc>
+      <image:title>Shutter Bebz Photography — Creative Portraiture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nderugathoni.tech/gallery/DSC_0034.jpg</image:loc>
+      <image:title>Shutter Bebz Photography — Editorial Studio Session</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nderugathoni.tech/gallery/DSC_0094.jpg</image:loc>
+      <image:title>Shutter Bebz Photography — Cinematic Portrait</image:title>
+    </image:image>
+  </url>
+</urlset>
