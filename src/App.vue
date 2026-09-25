@@ -18,22 +18,6 @@ const toggleGallery = () => {
   isGalleryOpen.value = !isGalleryOpen.value;
 };
 
-const isAnyModalOpen = computed(() =>
-  isBookingOpen.value ||
-  isDevBookingOpen.value ||
-  isWorkWithMeOpen.value ||
-  isDocViewerOpen.value ||
-  isLightboxOpen.value ||
-  isGalleryOpen.value ||
-  isSoftwarePortalOpen.value ||
-  isNavOpen.value
-);
-
-watch(isAnyModalOpen, (open) => {
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-});
 
 const openBooking = () => { isBookingOpen.value = true; };
 const closeBooking = () => { isBookingOpen.value = false; };
@@ -262,6 +246,24 @@ const toggleSoftwarePortal = () => {
   isSoftwarePortalOpen.value = !isSoftwarePortalOpen.value;
   document.body.style.overflow = isSoftwarePortalOpen.value ? 'hidden' : 'auto';
 };
+
+// Reactive scroll lock — any modal/portal/overlay open = body locked
+const isAnyModalOpen = computed(() =>
+  isBookingOpen.value ||
+  isDevBookingOpen.value ||
+  isWorkWithMeOpen.value ||
+  isDocViewerOpen.value ||
+  isLightboxOpen.value ||
+  isGalleryOpen.value ||
+  isSoftwarePortalOpen.value ||
+  isNavOpen.value
+);
+
+watch(isAnyModalOpen, (open) => {
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+});
 
 const expandedProjects = ref<Record<number, boolean>>({});
 const toggleProjectDetails = (id: number) => {
